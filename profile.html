@@ -1,28 +1,28 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Open Thought Profile</title>
+    <title>REALOGIC Profile Layout</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <header class="utility-bar">
       <div class="container utility-inner">
-        <p class="utility-copy">Profile Preview / Writing Identity / Public Archive</p>
-        <nav class="utility-links" aria-label="页面导航">
-          <a href="./index.html">首页</a>
-          <a href="./post.html">详情页</a>
-          <a href="./compose.html">发布页</a>
+        <p class="utility-copy">Profile Layout / Writing Identity / Public Archive</p>
+        <nav class="utility-links" aria-label="Page navigation">
+          <a href="./index.html">Home</a>
+          <a href="./post.html">Article Layout</a>
+          <a href="./compose.html">Compose Layout</a>
         </nav>
       </div>
     </header>
 
     <nav class="section-nav">
       <div class="container section-nav-inner">
-        <a href="./index.html">返回广场</a>
-        <a href="#posts">公开内容</a>
-        <a href="#notes">主题线索</a>
+        <a href="./index.html">Back to feed</a>
+        <a href="#posts">Public post slots</a>
+        <a href="#notes">Profile notes</a>
       </div>
     </nav>
 
@@ -30,71 +30,73 @@
       <div class="container">
         <section class="hero-profile">
           <div class="profile-top">
-            <div class="avatar-badge">L</div>
+            <div class="avatar-badge">R</div>
             <div>
-              <p class="section-label">Public Profile</p>
-              <h1 class="profile-name">linyao</h1>
+              <p class="section-label">Public Profile Demo</p>
+              <h1 class="profile-name">Creator Placeholder</h1>
               <p class="profile-summary">
-                写关于社区、表达和产品机制的文章，也记录那些还没变成完整结论的中间想法。希望做一个让普通人更敢公开说话的平台。
+                This screen is a template for a future public profile. It shows how identity, themes, and publishing
+                history could be presented without using live names, follower counts, or activity metrics.
               </p>
             </div>
           </div>
 
           <div class="stats-row">
-            <span>32 篇公开内容</span>
-            <span>1.4k 关注者</span>
-            <span>11 个常用标签</span>
-            <span>最近 7 天更新 4 次</span>
+            <span>Post slots visible</span>
+            <span>Follower counts hidden</span>
+            <span>Theme tags ready</span>
+            <span>Activity placeholders only</span>
           </div>
 
           <div class="inline-tags">
-            <span># 社区</span>
-            <span># 数字公共空间</span>
-            <span># 写作工具</span>
-            <span># 互联网文化</span>
+            <span># Community</span>
+            <span># PublicThinking</span>
+            <span># WritingTools</span>
+            <span># InterfaceDesign</span>
           </div>
 
           <div class="toolbar-row">
-            <a href="#" class="primary-btn">关注作者</a>
-            <a href="./compose.html" class="ghost-btn">给 TA 写回应</a>
+            <a href="#" class="primary-btn">Follow Profile</a>
+            <a href="./compose.html" class="ghost-btn">Write a Response</a>
           </div>
         </section>
 
         <div class="profile-layout">
           <section class="profile-main" id="posts">
-            <p class="section-label">Public Posts</p>
-            <h2>内容不是清单，而是一条可追踪的思考轨迹。</h2>
+            <p class="section-label">Public Post Slots</p>
+            <h2>A profile should reveal a line of thinking, not just a timeline.</h2>
             <p class="page-intro">
-              个人主页应该让读者看到“这个人一直在想什么”，而不只是机械地罗列时间线。
+              These cards show the types of content a profile could surface. They are descriptive placeholders, not a
+              record of a real creator.
             </p>
 
             <div class="stream-list">
               <article class="stream-card">
                 <div class="card-meta">
-                  <span class="pill">Pinned Essay</span>
-                  <span>12 分钟阅读</span>
+                  <span class="pill">Featured Essay</span>
+                  <span>Long-form slot</span>
                 </div>
-                <h3>为什么“半成品想法”比完美文章更能形成真正的讨论？</h3>
-                <p>关于表达门槛、平台机制和公开书写羞耻的一篇置顶长文。</p>
-                <a href="./post.html" class="text-link dark-link">查看文章</a>
+                <h3>Representative long-form post slot</h3>
+                <p>Use this space for a cornerstone essay, manifesto, or another piece that defines a creator's work.</p>
+                <a href="./post.html" class="text-link dark-link">Open article layout</a>
               </article>
 
               <article class="stream-card">
                 <div class="card-meta">
                   <span class="pill">Thought</span>
-                  <span>昨天</span>
+                  <span>Short-form slot</span>
                 </div>
-                <h3>很多人不是不会写，而是不知道“不成熟也能发”。</h3>
-                <p>如果产品默认每条内容都要像成品，用户会自动把自己排除在外。</p>
+                <h3>Recent short thought or working note</h3>
+                <p>Use this space for brief observations, in-progress ideas, or lightweight updates.</p>
               </article>
 
               <article class="stream-card question-card">
                 <div class="card-meta">
                   <span class="pill">Question</span>
-                  <span>3 天前</span>
+                  <span>Open prompt slot</span>
                 </div>
-                <h3>个人主页应该先展示“最受欢迎内容”，还是“最近正在想什么”？</h3>
-                <p>我倾向于混合排序，因为代表作和最近状态都很重要。</p>
+                <h3>Question card for inviting public replies</h3>
+                <p>Use this space for a question that asks other people to extend, challenge, or refine the idea.</p>
               </article>
             </div>
           </section>
@@ -102,27 +104,27 @@
           <aside class="sidebar-stack" id="notes">
             <section class="sidebar-panel">
               <p class="section-label">Current Series</p>
-              <h3>公开表达门槛实验</h3>
-              <p>一个持续更新的系列，记录如何让普通用户更自然地发布半成品观点。</p>
+              <h3>Series placeholder</h3>
+              <p>Reserve this panel for an active sequence of related posts once live publishing is enabled.</p>
             </section>
 
             <section class="sidebar-panel">
               <p class="section-label">Profile Rules</p>
               <ul class="plain-list">
-                <li>能看出用户最擅长哪类表达。</li>
-                <li>能快速进入作者的代表作。</li>
-                <li>能看到最近活跃方向，而不只是历史归档。</li>
+                <li>Make a creator's strongest themes easy to recognize.</li>
+                <li>Provide a fast path into representative work.</li>
+                <li>Show recent direction without pretending to be a live activity log.</li>
               </ul>
             </section>
 
             <section class="sidebar-panel">
               <p class="section-label">Draft Status</p>
               <div class="profile-chip-row">
-                <span>长文草稿 2</span>
-                <span>问题草稿 4</span>
-                <span>系列进行中 1</span>
+                <span>Essay draft slot</span>
+                <span>Question slot</span>
+                <span>Series slot</span>
               </div>
-              <a href="./compose.html" class="text-link dark-link">新建一篇内容</a>
+              <a href="./compose.html" class="text-link dark-link">Open compose layout</a>
             </section>
           </aside>
         </div>

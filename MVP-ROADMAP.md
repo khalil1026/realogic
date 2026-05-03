@@ -1,85 +1,90 @@
-# Open Thought MVP Roadmap
+# REALOGIC MVP Roadmap
 
-## Product Goal
+## Vision
 
-做一个开放式思想发布平台，让用户可以发布:
+REALOGIC is an open thought publishing platform for:
 
-- 长文
-- 短想法
-- 提问
-- 讨论帖
-- 主题化系列内容
+- essays
+- short thoughts
+- questions
+- discussion threads
+- themed series
 
-目标不是一开始就变成“大而全社区”，而是先验证:
+The goal is not to launch a giant community on day one. The first goal is to validate three things:
 
-1. 用户愿不愿意公开表达想法
-2. 其他人愿不愿意阅读、评论、点赞和继续讨论
-3. 平台能不能在不失控的前提下保持开放
+1. People are willing to publish ideas in public.
+2. Other people are willing to read, reply, and continue the conversation.
+3. The platform can stay open without becoming chaotic.
 
-## Recommended Stack
+## Recommended stack
 
-- Frontend: `Next.js`
-- Backend / DB / Auth / Storage: `Supabase`
-- Deploy: `Vercel`
+- `Next.js`
+- `Supabase`
+- `Vercel`
 
-这套组合适合现阶段，因为它能把“写后端”的难度压低，让你先把产品跑起来。
+This stack keeps the first version simple enough to build while still leaving room for real authentication, storage,
+and deployment.
 
-## MVP Core Pages
+## Phase 1: static prototype
 
-第一阶段只盯住这 4 个页面:
+Focus on four screens first:
 
-1. 首页内容流
-2. 帖子详情页
-3. 个人主页
-4. 发布页
+1. Home feed
+2. Post detail page
+3. Profile page
+4. Compose page
 
-如果这 4 个页面跑通，产品就已经有最小闭环了。
+If these four screens are coherent, the product already has a basic user journey.
 
-## MVP Feature Checklist
+### Phase 1 checklist
 
-### Phase 1: Static Prototype
+- [ ] Clear platform positioning on the home page
+- [ ] Distinct card styles for different content types
+- [ ] Post detail page with title, body, tags, actions, and discussion area
+- [ ] Profile page with identity, post slots, and theme structure
+- [ ] Compose page with essay, thought, and question modes
+- [ ] Mobile-friendly layout
 
-- [ ] 首页有清晰的平台定位
-- [ ] 首页能展示不同内容类型的卡片
-- [ ] 详情页有标题、正文、标签、互动区、评论区
-- [ ] 个人主页有头像、简介、用户内容列表
-- [ ] 发布页能区分长文 / 短想法 / 提问
-- [ ] 手机版布局可用
+## Phase 2: working product
 
-### Phase 2: Functional MVP
+Build the smallest real loop:
 
-- [ ] 用户注册
-- [ ] 用户登录 / 退出
-- [ ] 创建帖子
-- [ ] 编辑自己的帖子
-- [ ] 删除自己的帖子
-- [ ] 浏览帖子列表
-- [ ] 查看帖子详情
-- [ ] 点赞帖子
-- [ ] 评论帖子
-- [ ] 标签分类
-- [ ] 用户主页展示其内容
+- [ ] User sign up
+- [ ] User sign in and sign out
+- [ ] Create a post
+- [ ] Edit your own post
+- [ ] Delete your own post
+- [ ] Browse a list of posts
+- [ ] Open a post detail page
+- [ ] Comment on a post
+- [ ] React to a post
+- [ ] Organize posts by tags
+- [ ] Show posts on a public profile page
 
-### Phase 3: Safety and Quality
+## Phase 3: safety and moderation
 
-- [ ] 举报功能
-- [ ] 新用户限流
-- [ ] 敏感词或垃圾广告基础过滤
-- [ ] 内容状态字段: `published`, `hidden`, `reported`
-- [ ] 管理员查看举报列表
+Launch safety systems early:
 
-### Phase 4: Growth
+- [ ] Report flow
+- [ ] Rate limiting for new users
+- [ ] Basic spam and abuse filtering
+- [ ] Content states such as `published`, `hidden`, and `reported`
+- [ ] Moderator review view
 
-- [ ] 关注用户
-- [ ] 通知
-- [ ] 搜索
-- [ ] 收藏
-- [ ] 系列内容
-- [ ] 推荐流
+## Phase 4: community depth
 
-## Suggested Database Tables
+Add deeper social features after the core loop works:
 
-### `profiles`
+- [ ] Follow creators
+- [ ] Notifications
+- [ ] Search
+- [ ] Bookmarks
+- [ ] Series
+- [ ] Recommendation feed
+
+## Suggested data model
+
+### `users`
 
 - `id`
 - `username`
@@ -91,103 +96,92 @@
 
 - `id`
 - `author_id`
-- `type` (`essay`, `thought`, `question`)
 - `title`
-- `content`
-- `excerpt`
+- `summary`
+- `body`
+- `post_type`
 - `status`
-- `view_count`
 - `created_at`
 - `updated_at`
-
-### `tags`
-
-- `id`
-- `name`
-- `slug`
-
-### `post_tags`
-
-- `post_id`
-- `tag_id`
 
 ### `comments`
 
 - `id`
 - `post_id`
 - `author_id`
-- `content`
-- `parent_comment_id`
+- `body`
 - `created_at`
 
 ### `likes`
 
 - `id`
 - `post_id`
-- `author_id`
-- `created_at`
+- `user_id`
 
-### `reports`
+### `tags`
 
 - `id`
+- `name`
+
+### `post_tags`
+
 - `post_id`
-- `reporter_id`
-- `reason`
-- `created_at`
+- `tag_id`
 
-## Build Order
+## Build order
 
-推荐严格按这个顺序做，不要跳:
+Follow this order as strictly as possible:
 
-1. 先完成静态页面
-2. 接入 Supabase Auth
-3. 创建 `posts` 表并实现发帖
-4. 做帖子列表页和详情页
-5. 做评论
-6. 做点赞
-7. 做标签
-8. 做个人主页
-9. 最后再做审核、搜索、通知
+1. Finish the static pages.
+2. Connect `Supabase Auth`.
+3. Create the `posts` table and publishing flow.
+4. Build the post list and post detail pages.
+5. Add comments.
+6. Add reactions.
+7. Add tags.
+8. Add the profile page.
+9. Add moderation, search, and notifications last.
 
-## 30-Day Execution Plan
+## Sample 30-day path
 
 ### Week 1
 
-- 学 `JavaScript` 基础
-- 学 `React` 组件、状态、事件
-- 搭建 `Next.js` 项目
+- Learn basic `JavaScript`
+- Learn core `React` concepts
+- Create the `Next.js` project
+- Move the static layouts into reusable components
 
 ### Week 2
 
-- 学 `Supabase` 基础
-- 跑通注册 / 登录
-- 做首页静态布局迁移到 `Next.js`
+- Learn `Supabase` basics
+- Complete sign up and sign in
+- Connect the static home page to the new app structure
 
 ### Week 3
 
-- 实现发帖
-- 实现帖子列表
-- 实现帖子详情
+- Build publishing
+- Build the post list
+- Build the post detail page
 
 ### Week 4
 
-- 实现评论、点赞、标签
-- 做个人主页
-- 部署到 `Vercel`
+- Add comments, reactions, and tags
+- Build the profile page
+- Deploy to `Vercel`
 
-## Non-Negotiables
+## What not to do yet
 
-- 不要一开始就做推荐算法
-- 不要一开始就做复杂富文本编辑器
-- 不要等所有功能写完再部署
-- 不要忽略审核和垃圾内容问题
+- Do not start with a recommendation algorithm.
+- Do not start with a complex rich text editor.
+- Do not wait until every feature is done before deploying.
+- Do not ignore moderation and spam controls.
 
-## What To Build Next In This Workspace
+## Current status
 
-当前工作区已经有静态原型首页、详情页、个人主页和发布页。下一步最合适的是:
+This workspace already contains a static prototype for the home page, post page, profile page, and compose page.
 
-1. 把这些静态页面迁移到 `Next.js`
-2. 接入 `Supabase Auth`
-3. 先跑通“注册 -> 发帖 -> 阅读 -> 评论”闭环
+The next best move is:
 
-如果你要继续，我下一步可以直接把这套静态原型改成 `Next.js` 项目结构。
+1. migrate the prototype into `Next.js`
+2. connect `Supabase Auth`
+3. complete the first loop: sign up -> publish -> read -> reply
