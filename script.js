@@ -44,10 +44,10 @@ if (neurons.length > 0 && synapses.length > 0) {
 if (canvas) {
   const ctx = canvas.getContext("2d")
   const colors = {
-    logic: "#bfffee",
-    memory: "#ffdba8",
-    emotion: "#ffb9ad",
-    spark: "#8ef0d6",
+    logic: "#c7f2ff",
+    memory: "#76d2ff",
+    emotion: "#e4f7ff",
+    spark: "#3f8fff",
   }
 
   const state = {
@@ -73,43 +73,80 @@ if (canvas) {
 
   const categoryList = ["logic", "memory", "emotion", "spark"]
 
-  const pointInBrain = (x, y, width, height) => {
-    const left = ((x - width * 0.35) ** 2) / (width * 0.25) ** 2 + ((y - height * 0.35) ** 2) / (height * 0.24) ** 2 <= 1
-    const right = ((x - width * 0.65) ** 2) / (width * 0.25) ** 2 + ((y - height * 0.35) ** 2) / (height * 0.24) ** 2 <= 1
-    const stem = x > width * 0.44 && x < width * 0.58 && y > height * 0.42 && y < height * 0.82
-    const stemCurve = ((x - width * 0.51) ** 2) / (width * 0.07) ** 2 + ((y - height * 0.63) ** 2) / (height * 0.2) ** 2 <= 1
-
-    return left || right || (stem && stemCurve)
-  }
-
   const brainPath = (width, height) => {
     const path = new Path2D()
-    path.ellipse(width * 0.35, height * 0.35, width * 0.25, height * 0.24, 0, 0, Math.PI * 2)
-    path.ellipse(width * 0.65, height * 0.35, width * 0.25, height * 0.24, 0, 0, Math.PI * 2)
-    path.moveTo(width * 0.47, height * 0.45)
+    path.moveTo(width * 0.5, height * 0.07)
     path.bezierCurveTo(
-      width * 0.45,
-      height * 0.54,
+      width * 0.405,
+      height * 0.03,
+      width * 0.234,
+      height * 0.11,
+      width * 0.153,
+      height * 0.29
+    )
+    path.bezierCurveTo(
+      width * 0.095,
+      height * 0.42,
+      width * 0.105,
+      height * 0.61,
+      width * 0.192,
+      height * 0.69
+    )
+    path.bezierCurveTo(
+      width * 0.22,
+      height * 0.8,
+      width * 0.34,
+      height * 0.81,
+      width * 0.39,
+      height * 0.72
+    )
+    path.bezierCurveTo(
+      width * 0.406,
+      height * 0.79,
+      width * 0.425,
+      height * 0.88,
       width * 0.46,
-      height * 0.7,
-      width * 0.49,
-      height * 0.8
+      height * 0.93
     )
     path.bezierCurveTo(
-      width * 0.505,
-      height * 0.86,
+      width * 0.485,
+      height * 0.97,
+      width * 0.515,
+      height * 0.97,
       width * 0.54,
-      height * 0.85,
-      width * 0.556,
-      height * 0.79
+      height * 0.93
     )
     path.bezierCurveTo(
-      width * 0.58,
-      height * 0.69,
-      width * 0.58,
-      height * 0.55,
-      width * 0.538,
-      height * 0.45
+      width * 0.575,
+      height * 0.88,
+      width * 0.594,
+      height * 0.79,
+      width * 0.61,
+      height * 0.72
+    )
+    path.bezierCurveTo(
+      width * 0.66,
+      height * 0.81,
+      width * 0.78,
+      height * 0.8,
+      width * 0.808,
+      height * 0.69
+    )
+    path.bezierCurveTo(
+      width * 0.895,
+      height * 0.61,
+      width * 0.905,
+      height * 0.42,
+      width * 0.847,
+      height * 0.29
+    )
+    path.bezierCurveTo(
+      width * 0.766,
+      height * 0.11,
+      width * 0.595,
+      height * 0.03,
+      width * 0.5,
+      height * 0.07
     )
     path.closePath()
     return path
@@ -117,19 +154,25 @@ if (canvas) {
 
   const buildNodes = () => {
     const nodes = []
-    const targetCount = state.width < 560 ? 48 : 68
+    const targetCount = state.width < 560 ? 58 : 90
+    const path = brainPath(state.width, state.height)
 
     while (nodes.length < targetCount) {
       const candidate = {
-        x: lerp(state.width * 0.12, state.width * 0.88, Math.random()),
-        y: lerp(state.height * 0.08, state.height * 0.82, Math.random()),
+        x: lerp(state.width * 0.08, state.width * 0.92, Math.random()),
+        y: lerp(state.height * 0.05, state.height * 0.9, Math.random()),
       }
 
-      if (!pointInBrain(candidate.x, candidate.y, state.width, state.height)) {
+      ctx.save()
+      ctx.setTransform(1, 0, 0, 1, 0, 0)
+      const isInside = ctx.isPointInPath(path, candidate.x, candidate.y)
+      ctx.restore()
+
+      if (!isInside) {
         continue
       }
 
-      const tooClose = nodes.some((node) => Math.hypot(node.baseX - candidate.x, node.baseY - candidate.y) < 26)
+      const tooClose = nodes.some((node) => Math.hypot(node.baseX - candidate.x, node.baseY - candidate.y) < 22)
       if (tooClose) {
         continue
       }
@@ -140,11 +183,11 @@ if (canvas) {
         baseY: candidate.y,
         x: candidate.x,
         y: candidate.y,
-        driftX: 5 + Math.random() * 10,
-        driftY: 5 + Math.random() * 10,
-        speed: 0.4 + Math.random() * 0.8,
+        driftX: 4 + Math.random() * 8,
+        driftY: 4 + Math.random() * 9,
+        speed: 0.45 + Math.random() * 0.95,
         phase: Math.random() * Math.PI * 2,
-        radius: 2.8 + Math.random() * 4.8,
+        radius: 2.4 + Math.random() * 4.2,
         category,
       })
     }
@@ -159,9 +202,9 @@ if (canvas) {
     nodes.forEach((node, index) => {
       const candidates = nodes
         .map((other, otherIndex) => ({ other, otherIndex, dist: distance({ x: node.baseX, y: node.baseY }, { x: other.baseX, y: other.baseY }) }))
-        .filter(({ otherIndex, dist }) => otherIndex !== index && dist < 160)
+        .filter(({ otherIndex, dist }) => otherIndex !== index && dist < 148)
         .sort((a, b) => a.dist - b.dist)
-        .slice(0, 3)
+        .slice(0, 4)
 
       candidates.forEach(({ otherIndex }) => {
         const key = [index, otherIndex].sort((a, b) => a - b).join("-")
@@ -207,8 +250,8 @@ if (canvas) {
     state.pulses.push({
       edge,
       t: 0,
-      speed: 0.007 + Math.random() * 0.012,
-      radius: 3 + Math.random() * 3,
+      speed: 0.009 + Math.random() * 0.011,
+      radius: 2.8 + Math.random() * 2.6,
       color: colors[category],
       bornAt: time,
     })
@@ -242,7 +285,8 @@ if (canvas) {
     ctx.beginPath()
     const gradient = ctx.createRadialGradient(node.x, node.y, 0, node.x, node.y, glowRadius)
     gradient.addColorStop(0, `${colors[node.category]}ff`)
-    gradient.addColorStop(0.35, `${colors[node.category]}88`)
+    gradient.addColorStop(0.25, `${colors[node.category]}9b`)
+    gradient.addColorStop(0.5, `${colors[node.category]}44`)
     gradient.addColorStop(1, `${colors[node.category]}00`)
     ctx.fillStyle = gradient
     ctx.arc(node.x, node.y, glowRadius, 0, Math.PI * 2)
@@ -266,9 +310,9 @@ if (canvas) {
     ctx.clip(clip)
 
     const haze = ctx.createLinearGradient(0, 0, state.width, state.height)
-    haze.addColorStop(0, "rgba(255, 255, 255, 0.06)")
-    haze.addColorStop(0.5, "rgba(157, 242, 217, 0.04)")
-    haze.addColorStop(1, "rgba(255, 198, 151, 0.05)")
+    haze.addColorStop(0, "rgba(204, 228, 248, 0.06)")
+    haze.addColorStop(0.5, "rgba(91, 161, 255, 0.06)")
+    haze.addColorStop(1, "rgba(23, 49, 92, 0.08)")
     ctx.fillStyle = haze
     ctx.fillRect(0, 0, state.width, state.height)
 
@@ -297,14 +341,14 @@ if (canvas) {
       const boost = state.pointer.active ? clamp(1.25 - pointerDistance / 260, 0, 0.6) : 0
 
       ctx.beginPath()
-      ctx.strokeStyle = `rgba(214, 255, 242, ${0.09 + edge.bias * 0.12 + boost})`
-      ctx.lineWidth = 1 + edge.bias * 0.7 + boost
+      ctx.strokeStyle = `rgba(122, 186, 255, ${0.11 + edge.bias * 0.14 + boost})`
+      ctx.lineWidth = 1 + edge.bias * 0.9 + boost
       ctx.moveTo(from.x, from.y)
       ctx.lineTo(to.x, to.y)
       ctx.stroke()
     })
 
-    if (!prefersReducedMotion.matches && time - state.lastSpawn > 120) {
+    if (!prefersReducedMotion.matches && time - state.lastSpawn > 90) {
       spawnPulse(time)
       if (state.pointer.active && Math.random() > 0.45) {
         spawnPulse(time, state.pointer.x * state.width, state.pointer.y * state.height)

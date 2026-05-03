@@ -1,16 +1,16 @@
 :root {
-  --bg: #f6efe5;
-  --paper: #fffaf2;
-  --paper-strong: #fff4e2;
-  --ink: #1d140f;
-  --muted: #66574e;
-  --line: #d6c4b3;
-  --accent: #c85d22;
-  --accent-deep: #8f3713;
-  --green: #1f5145;
-  --green-soft: #ddebe2;
-  --warm: #f1d4be;
-  --shadow: 0 22px 55px rgba(38, 24, 17, 0.11);
+  --bg: #02060a;
+  --paper: #071019;
+  --paper-strong: #0b1620;
+  --ink: #edf6ff;
+  --muted: #8ea3ba;
+  --line: #193246;
+  --accent: #5ea8ff;
+  --accent-deep: #2a78ea;
+  --green: #10293a;
+  --green-soft: #122131;
+  --warm: #0d1823;
+  --shadow: 0 28px 70px rgba(0, 0, 0, 0.38);
 }
 
 * {
@@ -27,9 +27,10 @@ body {
   overflow-x: hidden;
   font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   background:
-    radial-gradient(circle at 8% 8%, rgba(200, 93, 34, 0.15), transparent 24%),
-    radial-gradient(circle at 88% 9%, rgba(31, 81, 69, 0.16), transparent 22%),
-    linear-gradient(180deg, rgba(255, 244, 226, 0.82), transparent 24%),
+    radial-gradient(circle at 14% 12%, rgba(87, 166, 255, 0.12), transparent 22%),
+    radial-gradient(circle at 88% 10%, rgba(58, 116, 255, 0.11), transparent 18%),
+    radial-gradient(circle at 54% 18%, rgba(197, 229, 255, 0.04), transparent 24%),
+    linear-gradient(180deg, rgba(11, 19, 28, 0.88), transparent 24%),
     var(--bg);
 }
 
@@ -59,7 +60,7 @@ ul {
 
 .utility-bar {
   border-bottom: 1px solid var(--line);
-  background: rgba(255, 250, 242, 0.85);
+  background: rgba(4, 9, 15, 0.82);
   backdrop-filter: blur(10px);
 }
 
@@ -118,12 +119,12 @@ ul {
 .neural-hero {
   position: relative;
   overflow: clip;
-  border-bottom: 1px solid rgba(214, 196, 179, 0.6);
+  border-bottom: 1px solid rgba(34, 63, 88, 0.76);
   background:
-    radial-gradient(circle at 16% 20%, rgba(255, 214, 184, 0.82), transparent 30%),
-    radial-gradient(circle at 74% 26%, rgba(157, 242, 217, 0.22), transparent 28%),
-    radial-gradient(circle at 86% 74%, rgba(200, 93, 34, 0.12), transparent 24%),
-    linear-gradient(180deg, rgba(255, 250, 242, 0.98), rgba(243, 234, 223, 0.92));
+    radial-gradient(circle at 16% 18%, rgba(76, 136, 255, 0.15), transparent 28%),
+    radial-gradient(circle at 72% 24%, rgba(110, 200, 255, 0.18), transparent 26%),
+    radial-gradient(circle at 78% 70%, rgba(35, 79, 170, 0.15), transparent 26%),
+    linear-gradient(180deg, rgba(3, 7, 11, 0.98), rgba(5, 10, 15, 0.94));
 }
 
 .neural-hero::before,
@@ -136,19 +137,19 @@ ul {
 }
 
 .neural-hero::before {
-  width: 420px;
-  height: 420px;
-  top: -100px;
-  left: -130px;
-  background: rgba(200, 93, 34, 0.16);
+  width: 480px;
+  height: 480px;
+  top: -130px;
+  left: -150px;
+  background: rgba(44, 101, 255, 0.16);
 }
 
 .neural-hero::after {
-  width: 520px;
-  height: 520px;
+  width: 620px;
+  height: 620px;
   right: -140px;
   top: 60px;
-  background: rgba(31, 81, 69, 0.14);
+  background: rgba(78, 165, 255, 0.12);
 }
 
 .neural-hero-inner {
@@ -156,30 +157,32 @@ ul {
   z-index: 1;
   min-height: calc(100vh - 55px);
   display: grid;
-  grid-template-columns: minmax(0, 0.72fr) minmax(500px, 1.28fr);
+  grid-template-columns: minmax(0, 0.58fr) minmax(620px, 1.42fr);
   align-items: center;
-  gap: 8px;
+  gap: 0;
   padding: 32px 0 40px;
 }
 
 .hero-copy-panel {
   position: relative;
   z-index: 2;
-  max-width: 500px;
+  max-width: 430px;
 }
 
 .hero-title {
   margin: 0;
-  font-size: clamp(3rem, 5.8vw, 5.9rem);
+  font-size: clamp(3.2rem, 6vw, 6.5rem);
   line-height: 0.9;
   letter-spacing: -0.07em;
+  color: #f2f8ff;
+  text-shadow: 0 0 28px rgba(121, 171, 255, 0.08);
 }
 
 .hero-copy-panel .hero-copy {
   max-width: 40rem;
   margin: 18px 0 0;
   font-size: 1.12rem;
-  color: var(--muted);
+  color: rgba(210, 225, 241, 0.84);
 }
 
 .hero-subcopy {
@@ -187,11 +190,11 @@ ul {
   margin: 16px 0 0;
   font-size: 1rem;
   line-height: 1.8;
-  color: rgba(29, 20, 15, 0.72);
+  color: rgba(163, 188, 212, 0.82);
 }
 
 .hero-subcopy span {
-  color: var(--accent-deep);
+  color: #d4e8ff;
   font-weight: 700;
   letter-spacing: 0.03em;
 }
@@ -219,7 +222,7 @@ ul {
   align-items: center;
   min-height: 40px;
   padding: 0 15px;
-  border: 1px solid rgba(214, 196, 179, 0.9);
+  border: 1px solid rgba(45, 79, 106, 0.9);
   border-radius: 999px;
   font-family: "Avenir Next", "Segoe UI", sans-serif;
   font-size: 0.8rem;
@@ -227,8 +230,8 @@ ul {
 }
 
 .stat-pill {
-  color: var(--muted);
-  background: rgba(255, 250, 242, 0.76);
+  color: rgba(189, 212, 236, 0.82);
+  background: rgba(7, 14, 22, 0.72);
   backdrop-filter: blur(8px);
 }
 
@@ -237,10 +240,10 @@ ul {
 }
 
 .thought-chip {
-  color: var(--ink);
+  color: #dceeff;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.96)),
-    linear-gradient(145deg, rgba(200, 93, 34, 0.06), rgba(31, 81, 69, 0.05));
+    linear-gradient(180deg, rgba(9, 18, 27, 0.86), rgba(8, 15, 24, 0.96)),
+    linear-gradient(145deg, rgba(65, 124, 255, 0.12), rgba(108, 209, 255, 0.04));
   animation: driftChip 6s ease-in-out infinite;
 }
 
@@ -256,8 +259,8 @@ ul {
   --tilt-x: 0deg;
   --tilt-y: 0deg;
   position: relative;
-  min-height: 820px;
-  margin-left: -56px;
+  min-height: 920px;
+  margin-left: -90px;
   display: grid;
   place-items: center;
   perspective: 1000px;
@@ -266,36 +269,37 @@ ul {
 .brain-aura {
   position: absolute;
   border-radius: 50%;
-  filter: blur(48px);
+  filter: blur(72px);
   pointer-events: none;
 }
 
 .brain-aura-left {
-  width: 360px;
-  height: 360px;
-  left: 2%;
-  top: 18%;
-  background: rgba(255, 181, 112, 0.28);
+  width: 430px;
+  height: 430px;
+  left: 8%;
+  top: 16%;
+  background: rgba(63, 119, 255, 0.16);
 }
 
 .brain-aura-right {
-  width: 400px;
-  height: 400px;
-  right: -1%;
-  top: 20%;
-  background: rgba(132, 241, 220, 0.2);
+  width: 500px;
+  height: 500px;
+  right: 2%;
+  top: 18%;
+  background: rgba(105, 207, 255, 0.14);
 }
 
 .brain-mist {
   position: absolute;
   inset: 12% 8% 14%;
-  border-radius: 44% 42% 40% 38% / 48% 44% 40% 42%;
+  border-radius: 46% 42% 40% 38% / 50% 44% 42% 42%;
   background:
-    radial-gradient(circle at 38% 32%, rgba(255, 255, 255, 0.28), transparent 26%),
-    radial-gradient(circle at 60% 36%, rgba(157, 242, 217, 0.13), transparent 30%),
-    radial-gradient(circle at 48% 66%, rgba(255, 199, 150, 0.14), transparent 28%);
-  filter: blur(18px);
-  opacity: 0.9;
+    radial-gradient(circle at 38% 30%, rgba(180, 206, 226, 0.16), transparent 24%),
+    radial-gradient(circle at 60% 34%, rgba(113, 197, 255, 0.14), transparent 28%),
+    radial-gradient(circle at 48% 66%, rgba(42, 111, 244, 0.16), transparent 26%),
+    radial-gradient(circle at 52% 50%, rgba(214, 231, 244, 0.06), transparent 38%);
+  filter: blur(26px);
+  opacity: 1;
   pointer-events: none;
 }
 
@@ -305,7 +309,7 @@ ul {
   position: absolute;
   inset: 0;
   margin: auto;
-  width: min(100%, 980px);
+  width: min(100%, 1080px);
   height: auto;
 }
 
@@ -319,34 +323,42 @@ ul {
 .brain-canvas {
   z-index: 1;
   aspect-ratio: 900 / 720;
-  filter: drop-shadow(0 40px 72px rgba(29, 20, 15, 0.18));
+  filter: drop-shadow(0 54px 92px rgba(0, 0, 0, 0.44));
 }
 
 .brain-svg {
   z-index: 2;
-  filter: drop-shadow(0 40px 70px rgba(29, 20, 15, 0.15));
+  filter: drop-shadow(0 48px 84px rgba(7, 14, 24, 0.46));
 }
 
 .brain-shell,
 .brain-stem-shell {
-  fill: rgba(255, 255, 255, 0.08);
+  fill: rgba(176, 192, 208, 0.08);
   stroke: url(#shellGlow);
-  stroke-width: 2.8;
+  stroke-width: 2.3;
 }
 
 .brain-seam {
   fill: none;
-  stroke: rgba(255, 247, 240, 0.72);
-  stroke-width: 2;
-  stroke-dasharray: 5 13;
+  stroke: rgba(202, 220, 235, 0.48);
+  stroke-width: 1.7;
+  stroke-dasharray: 4 11;
+}
+
+.brain-fold {
+  fill: none;
+  stroke: rgba(160, 190, 220, 0.18);
+  stroke-width: 6;
+  stroke-linecap: round;
+  opacity: 0.74;
 }
 
 .brain-arc {
   fill: none;
   stroke: url(#arcGlow);
-  stroke-width: 16;
+  stroke-width: 18;
   stroke-linecap: round;
-  opacity: 0.18;
+  opacity: 0.24;
   filter: url(#brainBlur);
   animation: slowArcPulse 6s ease-in-out infinite;
 }
@@ -366,21 +378,21 @@ ul {
   stroke: url(#synapseGlow);
   stroke-width: 2.2;
   stroke-linecap: round;
-  opacity: 0.34;
-  stroke-dasharray: 10 18;
-  animation: synapseFlow 5.5s linear infinite;
+  opacity: 0.38;
+  stroke-dasharray: 10 14;
+  animation: synapseFlow 4.4s linear infinite;
   transition: opacity 160ms ease, stroke-width 160ms ease;
 }
 
 .js-synapse.is-active {
   opacity: 0.95;
-  stroke-width: 3.6;
+  stroke-width: 4.2;
 }
 
 .neuron {
-  opacity: 0.5;
-  stroke: rgba(255, 255, 255, 0.95);
-  stroke-width: 1;
+  opacity: 0.56;
+  stroke: rgba(222, 241, 255, 0.88);
+  stroke-width: 0.9;
   filter: url(#softGlow);
   transform-box: fill-box;
   transform-origin: center;
@@ -395,30 +407,30 @@ ul {
 
 .neuron.logic,
 .legend-dot.logic {
-  fill: #cffff0;
-  background: #cffff0;
-  color: #cffff0;
+  fill: #b9ecff;
+  background: #b9ecff;
+  color: #b9ecff;
 }
 
 .neuron.memory,
 .legend-dot.memory {
-  fill: #ffe2b5;
-  background: #ffe2b5;
-  color: #ffe2b5;
+  fill: #7bd1ff;
+  background: #7bd1ff;
+  color: #7bd1ff;
 }
 
 .neuron.emotion,
 .legend-dot.emotion {
-  fill: #ffc3b7;
-  background: #ffc3b7;
-  color: #ffc3b7;
+  fill: #d7f2ff;
+  background: #d7f2ff;
+  color: #d7f2ff;
 }
 
 .neuron.spark,
 .legend-dot.spark {
-  fill: #9df2d9;
-  background: #9df2d9;
-  color: #9df2d9;
+  fill: #408eff;
+  background: #408eff;
+  color: #408eff;
 }
 
 .brain-legend {
@@ -440,9 +452,9 @@ ul {
   border-radius: 999px;
   font-family: "Avenir Next", "Segoe UI", sans-serif;
   font-size: 0.8rem;
-  color: rgba(29, 20, 15, 0.86);
-  background: rgba(255, 250, 242, 0.76);
-  border: 1px solid rgba(214, 196, 179, 0.76);
+  color: rgba(215, 231, 247, 0.9);
+  background: rgba(7, 15, 24, 0.72);
+  border: 1px solid rgba(38, 72, 101, 0.76);
 }
 
 .legend-dot {
@@ -456,8 +468,8 @@ ul {
   z-index: 3;
   pointer-events: none;
   background:
-    radial-gradient(circle at 34% 18%, rgba(255, 255, 255, 0.18), transparent 20%),
-    linear-gradient(120deg, rgba(255, 255, 255, 0.14), transparent 30%, transparent 72%, rgba(255, 255, 255, 0.08));
+    radial-gradient(circle at 34% 18%, rgba(213, 228, 242, 0.12), transparent 18%),
+    linear-gradient(120deg, rgba(201, 221, 243, 0.08), transparent 28%, transparent 74%, rgba(129, 194, 255, 0.1));
   mix-blend-mode: screen;
 }
 
@@ -469,22 +481,22 @@ ul {
   gap: 10px;
   min-height: 36px;
   padding: 0 12px;
-  border: 1px solid rgba(214, 196, 179, 0.72);
+  border: 1px solid rgba(34, 66, 94, 0.78);
   border-radius: 999px;
   font-family: "Avenir Next", "Segoe UI", sans-serif;
   font-size: 0.78rem;
-  color: rgba(29, 20, 15, 0.82);
-  background: rgba(255, 250, 242, 0.74);
+  color: rgba(218, 233, 247, 0.84);
+  background: rgba(7, 14, 21, 0.68);
   backdrop-filter: blur(10px);
-  box-shadow: 0 16px 38px rgba(29, 20, 15, 0.08);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
 }
 
 .callout-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #9df2d9, #ffd59f);
-  box-shadow: 0 0 16px rgba(157, 242, 217, 0.8);
+  background: linear-gradient(135deg, #9fe1ff, #3d8dff);
+  box-shadow: 0 0 16px rgba(93, 173, 255, 0.92);
 }
 
 .callout-a {
@@ -564,7 +576,7 @@ ul {
   top: 0;
   z-index: 10;
   border-bottom: 1px solid var(--line);
-  background: rgba(246, 239, 229, 0.92);
+  background: rgba(4, 8, 13, 0.92);
   backdrop-filter: blur(10px);
 }
 
@@ -608,12 +620,12 @@ ul {
 .card-link:hover,
 .card-link:focus-visible {
   transform: translateY(-4px);
-  border-color: rgba(200, 93, 34, 0.4);
-  box-shadow: 0 26px 70px rgba(38, 24, 17, 0.15);
+  border-color: rgba(94, 168, 255, 0.44);
+  box-shadow: 0 26px 70px rgba(3, 10, 18, 0.4);
 }
 
 .card-link:focus-visible {
-  outline: 2px solid rgba(200, 93, 34, 0.45);
+  outline: 2px solid rgba(94, 168, 255, 0.45);
   outline-offset: 3px;
 }
 
@@ -759,8 +771,8 @@ ul {
 }
 
 .tone-dark {
-  background: linear-gradient(180deg, var(--green), #163b33);
-  color: #f6efe5;
+  background: linear-gradient(180deg, #0d1721, #09131c);
+  color: #eff6ff;
   border-color: transparent;
 }
 
@@ -768,7 +780,7 @@ ul {
 .tone-dark p,
 .tone-dark .kicker,
 .tone-dark .card-meta {
-  color: rgba(246, 239, 229, 0.9);
+  color: rgba(210, 228, 245, 0.88);
 }
 
 .split {
@@ -875,7 +887,7 @@ ul {
 .utility-links a:hover,
 .section-nav a:hover,
 .text-link:hover {
-  color: var(--accent-deep);
+  color: #d7ebff;
 }
 
 .ghost-btn:hover,
@@ -884,17 +896,17 @@ ul {
 }
 
 .ghost-btn:hover {
-  border-color: rgba(200, 93, 34, 0.38);
-  background: rgba(255, 247, 240, 0.96);
+  border-color: rgba(94, 168, 255, 0.4);
+  background: rgba(12, 22, 33, 0.96);
 }
 
 .primary-btn:hover {
-  background: linear-gradient(135deg, #d96a2f, #9c3d15);
+  background: linear-gradient(135deg, #76bcff, #337eff);
 }
 
 .footer {
   border-top: 1px solid var(--line);
-  background: rgba(255, 250, 242, 0.95);
+  background: rgba(4, 8, 13, 0.95);
   font-size: 0.76rem;
 }
 
@@ -995,7 +1007,7 @@ ul {
   margin: 24px 0;
   padding: 18px 20px;
   border-left: 4px solid var(--accent);
-  background: rgba(200, 93, 34, 0.08);
+  background: rgba(47, 101, 196, 0.14);
   font-size: 1.05rem;
 }
 
@@ -1009,7 +1021,7 @@ ul {
 
 .comment-card.reply {
   margin-left: 36px;
-  background: rgba(255, 250, 242, 0.76);
+  background: rgba(11, 19, 29, 0.9);
 }
 
 .hero-profile {
@@ -1089,7 +1101,7 @@ ul {
   font-family: "Avenir Next", "Segoe UI", sans-serif;
   font-size: 0.84rem;
   color: var(--muted);
-  background: rgba(255, 250, 242, 0.8);
+  background: rgba(9, 17, 27, 0.88);
 }
 
 .mode-pill.active {
@@ -1115,7 +1127,7 @@ ul {
 .fake-textarea {
   width: 100%;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(8, 14, 21, 0.86);
   border-radius: 18px;
 }
 
@@ -1163,7 +1175,7 @@ ul {
 
 .ghost-btn {
   border: 1px solid var(--line);
-  background: rgba(255, 250, 242, 0.82);
+  background: rgba(7, 13, 20, 0.84);
 }
 
 .primary-btn {
@@ -1193,11 +1205,11 @@ ul {
 @keyframes slowArcPulse {
   0%,
   100% {
-    opacity: 0.18;
+    opacity: 0.2;
   }
 
   50% {
-    opacity: 0.34;
+    opacity: 0.42;
   }
 }
 
@@ -1257,7 +1269,7 @@ ul {
   }
 
   .brain-stage {
-    min-height: 620px;
+    min-height: 700px;
     margin-left: 0;
   }
 
@@ -1330,7 +1342,7 @@ ul {
   }
 
   .brain-stage {
-    min-height: 420px;
+    min-height: 500px;
     margin-left: 0;
   }
 
@@ -1371,4 +1383,78 @@ ul {
   .comment-card.reply {
     margin-left: 0;
   }
+}
+
+.section-block,
+.page-shell {
+  background:
+    linear-gradient(180deg, rgba(4, 8, 13, 0.2), rgba(4, 8, 13, 0)),
+    transparent;
+}
+
+.hero-card,
+.side-card,
+.post-card,
+.preview-card,
+.community-card,
+.roadmap-card,
+.article-main,
+.sidebar-panel,
+.profile-main,
+.editor-panel,
+.guide-panel,
+.stream-card,
+.comment-card,
+.hero-profile {
+  border-color: rgba(30, 58, 82, 0.92);
+  background:
+    linear-gradient(180deg, rgba(11, 18, 27, 0.9), rgba(7, 13, 20, 0.98)),
+    var(--paper);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+}
+
+.post-card.featured,
+.preview-article,
+.preview-profile,
+.preview-compose,
+.warm-card,
+.hero-profile,
+.stream-card,
+.stream-card.question-card {
+  background:
+    linear-gradient(180deg, rgba(12, 20, 29, 0.94), rgba(7, 13, 20, 1)),
+    linear-gradient(145deg, rgba(68, 123, 255, 0.12), rgba(132, 205, 255, 0.04));
+}
+
+.pill,
+.inline-tags span,
+.profile-chip-row span,
+.compose-modes span,
+.tag-cloud span {
+  border-color: rgba(36, 71, 98, 0.9);
+  background: rgba(8, 15, 23, 0.92);
+  color: #dbeeff;
+}
+
+.utility-copy,
+.utility-links a,
+.section-nav a,
+.issue-label,
+.section-copy,
+.section-note,
+.card-foot,
+.footer,
+.plain-list,
+.community-copy,
+.article-meta,
+.stats-row,
+.toolbar-row,
+.action-row,
+.field-label,
+.guide-list,
+.page-intro,
+.profile-summary,
+.fake-input p,
+.fake-textarea p {
+  color: var(--muted);
 }

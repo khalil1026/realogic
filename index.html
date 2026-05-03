@@ -24,8 +24,8 @@
           <p class="eyebrow">REALOGIC • Transparent Mind Interface</p>
           <h1 class="hero-title">A thought platform should open with a living mind.</h1>
           <p class="hero-copy">
-            This prototype explores a transparent brain interface for REALOGIC. The animation is a visual metaphor for
-            ideas moving through public space, not a live visualization of user activity.
+            This prototype explores a transparent human-brain interface for REALOGIC. The animation is a visual
+            metaphor for ideas moving through public space, not a live visualization of user activity.
           </p>
 
           <p class="hero-subcopy">
@@ -64,50 +64,56 @@
           <svg class="brain-svg" viewBox="0 0 760 620" role="presentation">
             <defs>
               <linearGradient id="shellGlow" x1="0%" x2="100%" y1="0%" y2="100%">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92" />
-                <stop offset="45%" stop-color="#f6efe4" stop-opacity="0.3" />
-                <stop offset="100%" stop-color="#ffd3b8" stop-opacity="0.74" />
+                <stop offset="0%" stop-color="#f4f9ff" stop-opacity="0.75" />
+                <stop offset="45%" stop-color="#92b9d9" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#5ba6ff" stop-opacity="0.58" />
               </linearGradient>
               <linearGradient id="synapseGlow" x1="0%" x2="100%" y1="0%" y2="0%">
-                <stop offset="0%" stop-color="#e7fff9" stop-opacity="0.12" />
-                <stop offset="50%" stop-color="#9df2d9" stop-opacity="0.9" />
-                <stop offset="100%" stop-color="#ffc58b" stop-opacity="0.12" />
+                <stop offset="0%" stop-color="#d8f2ff" stop-opacity="0.08" />
+                <stop offset="50%" stop-color="#6fc9ff" stop-opacity="0.94" />
+                <stop offset="100%" stop-color="#88a8ff" stop-opacity="0.1" />
               </linearGradient>
               <linearGradient id="arcGlow" x1="0%" x2="100%" y1="0%" y2="100%">
-                <stop offset="0%" stop-color="#ffd7a8" stop-opacity="0.5" />
-                <stop offset="100%" stop-color="#8df1d9" stop-opacity="0.24" />
+                <stop offset="0%" stop-color="#bfdfff" stop-opacity="0.42" />
+                <stop offset="100%" stop-color="#4988ff" stop-opacity="0.22" />
               </linearGradient>
               <filter id="brainBlur">
                 <feGaussianBlur in="SourceGraphic" stdDeviation="8" />
               </filter>
               <filter id="softGlow">
-                <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#c3ffef" flood-opacity="0.45" />
+                <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#7fcaff" flood-opacity="0.56" />
               </filter>
               <clipPath id="brainClip">
-                <ellipse cx="290" cy="230" rx="180" ry="162" />
-                <ellipse cx="470" cy="230" rx="180" ry="162" />
-                <path d="M348 326C333 378 334 420 353 465C365 492 392 500 410 476C432 447 434 397 423 348C417 323 404 302 387 289Z" />
+                <path d="M380 44C308 18 178 69 116 178C71 258 80 371 149 427C175 489 258 500 297 446C307 485 322 537 350 571C367 594 393 594 409 571C437 537 452 484 463 446C505 500 585 490 611 427C680 371 689 258 644 178C582 69 452 18 380 44Z" />
               </clipPath>
             </defs>
 
-            <g class="brain-model" transform="translate(-52 -10) scale(1.2)">
+            <g class="brain-model" transform="translate(-36 6) scale(1.18)">
               <g class="brain-shell-group">
-                <ellipse class="brain-shell" cx="290" cy="230" rx="180" ry="162" />
-                <ellipse class="brain-shell" cx="470" cy="230" rx="180" ry="162" />
-                <path class="brain-stem-shell" d="M348 326C333 378 334 420 353 465C365 492 392 500 410 476C432 447 434 397 423 348C417 323 404 302 387 289Z" />
-                <path class="brain-seam" d="M380 96C352 132 342 172 344 223C346 271 360 317 381 347C404 315 418 270 420 222C423 171 412 131 380 96Z" />
+                <path class="brain-shell" d="M380 44C308 18 178 69 116 178C71 258 80 371 149 427C175 489 258 500 297 446C307 485 322 537 350 571C367 594 393 594 409 571C437 537 452 484 463 446C505 500 585 490 611 427C680 371 689 258 644 178C582 69 452 18 380 44Z" />
+                <path class="brain-stem-shell" d="M351 438C343 476 347 531 367 566C380 589 403 589 415 566C434 531 439 475 430 438C420 401 397 384 381 379C365 384 357 402 351 438Z" />
+                <path class="brain-seam" d="M381 83C350 139 340 198 343 266C345 325 360 379 380 432C401 380 416 325 418 265C420 198 411 138 381 83Z" />
               </g>
 
               <g clip-path="url(#brainClip)">
-                <path class="brain-arc arc-1" d="M132 208C196 163 265 151 327 166C354 172 372 184 385 202" />
-                <path class="brain-arc arc-2" d="M168 286C237 250 317 246 383 274" />
-                <path class="brain-arc arc-3" d="M190 358C252 329 322 337 381 373" />
-                <path class="brain-arc arc-4" d="M432 166C498 146 568 158 630 205" />
-                <path class="brain-arc arc-5" d="M423 275C500 240 579 244 645 288" />
-                <path class="brain-arc arc-6" d="M404 372C474 338 555 343 621 382" />
+                <path class="brain-fold" d="M166 187C208 146 266 123 335 137" />
+                <path class="brain-fold" d="M140 261C210 223 287 222 356 252" />
+                <path class="brain-fold" d="M158 348C220 323 286 327 347 366" />
+                <path class="brain-fold" d="M183 417C225 402 271 401 310 421" />
+                <path class="brain-fold" d="M425 137C491 122 552 144 595 190" />
+                <path class="brain-fold" d="M404 249C475 223 550 222 623 258" />
+                <path class="brain-fold" d="M409 365C471 332 541 324 603 349" />
+                <path class="brain-fold" d="M451 419C490 400 538 401 577 421" />
 
-                <path class="brain-arc arc-7" d="M215 121C274 104 323 118 370 156" />
-                <path class="brain-arc arc-8" d="M394 154C442 114 500 103 564 121" />
+                <path class="brain-arc arc-1" d="M139 175C199 128 281 116 354 154" />
+                <path class="brain-arc arc-2" d="M128 265C205 220 291 217 371 255" />
+                <path class="brain-arc arc-3" d="M159 365C228 331 300 334 360 387" />
+                <path class="brain-arc arc-4" d="M406 155C481 116 564 128 624 180" />
+                <path class="brain-arc arc-5" d="M391 256C473 219 557 217 634 266" />
+                <path class="brain-arc arc-6" d="M404 387C463 334 536 331 602 365" />
+
+                <path class="brain-arc arc-7" d="M309 470C329 444 354 414 379 392" />
+                <path class="brain-arc arc-8" d="M451 470C432 441 407 412 382 392" />
 
                 <line class="synapse js-synapse" x1="178" y1="180" x2="264" y2="150" />
                 <line class="synapse js-synapse" x1="252" y1="152" x2="318" y2="192" />
