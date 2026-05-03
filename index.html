@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Open Thought Prototype</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="utility-bar">
+      <div class="container utility-inner">
+        <p class="utility-copy">REALOGIC / Public Thought Engine / Living Neural Feed</p>
+        <nav class="utility-links" aria-label="快捷入口">
+          <a href="./compose.html">开始发帖</a>
+          <a href="./profile.html">创作者主页</a>
+          <a href="./post.html">文章详情</a>
+        </nav>
+      </div>
+    </header>
+
+    <header class="neural-hero" id="lead">
+      <div class="container neural-hero-inner">
+        <div class="hero-copy-panel">
+          <p class="eyebrow">REALOGIC • Transparent Mind Interface</p>
+          <h1 class="hero-title">真正的首页，应该先是一颗公开运转的大脑。</h1>
+          <p class="hero-copy">
+            这不是一个只欢迎标准答案的平台。它应该像半块屏幕上的透明脑体一样，把灵感、推理、记忆和情绪都暴露出来，让神经元在公共空间里持续涌动。
+          </p>
+
+          <p class="hero-subcopy">
+            这才是 <span>REALOGIC</span> 的气质: 思考不是藏在后台的文本，而是被看见、被连接、被点亮的过程。
+          </p>
+
+          <div class="hero-actions">
+            <a href="./compose.html" class="primary-btn">开始表达</a>
+            <a href="#feed" class="ghost-btn">进入首页广场</a>
+          </div>
+
+          <div class="hero-stats">
+            <span class="stat-pill">7,412 个想法正在涌动</span>
+            <span class="stat-pill">1,930 个公开讨论</span>
+            <span class="stat-pill">半屏透明脑体实时亮起</span>
+          </div>
+
+          <div class="thought-cloud">
+            <span class="thought-chip">怀疑</span>
+            <span class="thought-chip">灵感</span>
+            <span class="thought-chip">记忆</span>
+            <span class="thought-chip">问题</span>
+            <span class="thought-chip">共鸣</span>
+            <span class="thought-chip">推理</span>
+          </div>
+        </div>
+
+        <div class="brain-stage" aria-hidden="true">
+          <div class="brain-aura brain-aura-left"></div>
+          <div class="brain-aura brain-aura-right"></div>
+          <div class="brain-mist"></div>
+          <canvas class="brain-canvas" width="900" height="720"></canvas>
+          <div class="brain-reflection"></div>
+
+          <svg class="brain-svg" viewBox="0 0 760 620" role="presentation">
+            <defs>
+              <linearGradient id="shellGlow" x1="0%" x2="100%" y1="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92" />
+                <stop offset="45%" stop-color="#f6efe4" stop-opacity="0.3" />
+                <stop offset="100%" stop-color="#ffd3b8" stop-opacity="0.74" />
+              </linearGradient>
+              <linearGradient id="synapseGlow" x1="0%" x2="100%" y1="0%" y2="0%">
+                <stop offset="0%" stop-color="#e7fff9" stop-opacity="0.12" />
+                <stop offset="50%" stop-color="#9df2d9" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#ffc58b" stop-opacity="0.12" />
+              </linearGradient>
+              <linearGradient id="arcGlow" x1="0%" x2="100%" y1="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffd7a8" stop-opacity="0.5" />
+                <stop offset="100%" stop-color="#8df1d9" stop-opacity="0.24" />
+              </linearGradient>
+              <filter id="brainBlur">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="8" />
+              </filter>
+              <filter id="softGlow">
+                <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#c3ffef" flood-opacity="0.45" />
+              </filter>
+              <clipPath id="brainClip">
+                <ellipse cx="290" cy="230" rx="180" ry="162" />
+                <ellipse cx="470" cy="230" rx="180" ry="162" />
+                <path d="M348 326C333 378 334 420 353 465C365 492 392 500 410 476C432 447 434 397 423 348C417 323 404 302 387 289Z" />
+              </clipPath>
+            </defs>
+
+            <g class="brain-model" transform="translate(-52 -10) scale(1.2)">
+              <g class="brain-shell-group">
+                <ellipse class="brain-shell" cx="290" cy="230" rx="180" ry="162" />
+                <ellipse class="brain-shell" cx="470" cy="230" rx="180" ry="162" />
+                <path class="brain-stem-shell" d="M348 326C333 378 334 420 353 465C365 492 392 500 410 476C432 447 434 397 423 348C417 323 404 302 387 289Z" />
+                <path class="brain-seam" d="M380 96C352 132 342 172 344 223C346 271 360 317 381 347C404 315 418 270 420 222C423 171 412 131 380 96Z" />
+              </g>
+
+              <g clip-path="url(#brainClip)">
+                <path class="brain-arc arc-1" d="M132 208C196 163 265 151 327 166C354 172 372 184 385 202" />
+                <path class="brain-arc arc-2" d="M168 286C237 250 317 246 383 274" />
+                <path class="brain-arc arc-3" d="M190 358C252 329 322 337 381 373" />
+                <path class="brain-arc arc-4" d="M432 166C498 146 568 158 630 205" />
+                <path class="brain-arc arc-5" d="M423 275C500 240 579 244 645 288" />
+                <path class="brain-arc arc-6" d="M404 372C474 338 555 343 621 382" />
+
+                <path class="brain-arc arc-7" d="M215 121C274 104 323 118 370 156" />
+                <path class="brain-arc arc-8" d="M394 154C442 114 500 103 564 121" />
+
+                <line class="synapse js-synapse" x1="178" y1="180" x2="264" y2="150" />
+                <line class="synapse js-synapse" x1="252" y1="152" x2="318" y2="192" />
+                <line class="synapse js-synapse" x1="197" y1="254" x2="287" y2="236" />
+                <line class="synapse js-synapse" x1="256" y1="242" x2="334" y2="278" />
+                <line class="synapse js-synapse" x1="214" y1="342" x2="304" y2="354" />
+                <line class="synapse js-synapse" x1="301" y1="356" x2="368" y2="402" />
+                <line class="synapse js-synapse" x1="432" y1="189" x2="520" y2="154" />
+                <line class="synapse js-synapse" x1="507" y1="154" x2="583" y2="198" />
+                <line class="synapse js-synapse" x1="432" y1="269" x2="521" y2="250" />
+                <line class="synapse js-synapse" x1="508" y1="252" x2="593" y2="287" />
+                <line class="synapse js-synapse" x1="404" y1="355" x2="487" y2="352" />
+                <line class="synapse js-synapse" x1="486" y1="354" x2="576" y2="390" />
+                <line class="synapse js-synapse" x1="366" y1="216" x2="395" y2="216" />
+                <line class="synapse js-synapse" x1="368" y1="298" x2="400" y2="298" />
+
+                <circle class="neuron js-neuron logic" cx="175" cy="181" r="10" />
+                <circle class="neuron js-neuron spark" cx="265" cy="149" r="8" />
+                <circle class="neuron js-neuron memory" cx="320" cy="192" r="9" />
+                <circle class="neuron js-neuron emotion" cx="198" cy="255" r="8" />
+                <circle class="neuron js-neuron logic" cx="289" cy="236" r="10" />
+                <circle class="neuron js-neuron spark" cx="336" cy="278" r="8" />
+                <circle class="neuron js-neuron memory" cx="214" cy="342" r="9" />
+                <circle class="neuron js-neuron emotion" cx="305" cy="355" r="8" />
+                <circle class="neuron js-neuron spark" cx="369" cy="403" r="11" />
+                <circle class="neuron js-neuron logic" cx="433" cy="189" r="10" />
+                <circle class="neuron js-neuron memory" cx="521" cy="154" r="9" />
+                <circle class="neuron js-neuron spark" cx="584" cy="199" r="8" />
+                <circle class="neuron js-neuron emotion" cx="434" cy="268" r="10" />
+                <circle class="neuron js-neuron logic" cx="522" cy="251" r="9" />
+                <circle class="neuron js-neuron spark" cx="594" cy="287" r="8" />
+                <circle class="neuron js-neuron memory" cx="404" cy="355" r="10" />
+                <circle class="neuron js-neuron emotion" cx="488" cy="352" r="8" />
+                <circle class="neuron js-neuron logic" cx="576" cy="391" r="9" />
+                <circle class="neuron js-neuron spark" cx="381" cy="216" r="7" />
+                <circle class="neuron js-neuron memory" cx="384" cy="299" r="7" />
+              </g>
+            </g>
+          </svg>
+
+          <div class="brain-callout callout-a">
+            <span class="callout-dot"></span>
+            <span>灵感区瞬时放电</span>
+          </div>
+          <div class="brain-callout callout-b">
+            <span class="callout-dot"></span>
+            <span>记忆层正在回流</span>
+          </div>
+          <div class="brain-callout callout-c">
+            <span class="callout-dot"></span>
+            <span>推理链持续连接</span>
+          </div>
+
+          <div class="brain-legend">
+            <span class="legend-item"><i class="legend-dot logic"></i>推理</span>
+            <span class="legend-item"><i class="legend-dot memory"></i>记忆</span>
+            <span class="legend-item"><i class="legend-dot emotion"></i>情绪</span>
+            <span class="legend-item"><i class="legend-dot spark"></i>灵感</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="section-nav">
+      <div class="container section-nav-inner">
+        <a href="#feed">内容流</a>
+        <a href="#pages">核心页面</a>
+        <a href="#community">社区机制</a>
+        <a href="#launch">路线图</a>
+      </div>
+    </nav>
+
+    <main>
+      <section class="section-block feed-block" id="feed">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-label">Feed Preview</p>
+            <h2>首页内容流</h2>
+            <p class="section-copy">
+              这里的每条内容都应该像被脑海中的神经元点亮过一样，带着不同强度和不同情绪进入公共空间。
+            </p>
+          </div>
+
+          <div class="feed-grid">
+            <a class="post-card featured card-link" href="./post.html">
+              <div class="card-meta">
+                <span class="pill">Longform</span>
+                <span>12 min read</span>
+              </div>
+              <h3>为什么“半成品想法”比完美文章更能形成真正的讨论？</h3>
+              <p>
+                一个开放式思想平台最重要的不是沉淀答案，而是降低发布门槛，让人敢把尚未定稿的判断放到公共空间里被打磨。
+              </p>
+              <div class="card-foot">
+                <span>@linyao</span>
+                <span>428 赞同 · 67 评论</span>
+              </div>
+              <span class="card-link-hint">进入详情页</span>
+            </a>
+
+            <a class="post-card card-link" href="./post.html#comments">
+              <div class="card-meta">
+                <span class="pill">Question</span>
+                <span>Hot thread</span>
+              </div>
+              <h3>如果把“吐槽”也当成有效表达，社区规则要怎么改？</h3>
+              <p>不是所有有价值的内容都长得像论文，有时准确的抱怨本身就是洞察的入口。</p>
+              <div class="card-foot">
+                <span>@mei</span>
+                <span>89 回复</span>
+              </div>
+              <span class="card-link-hint">打开讨论区</span>
+            </a>
+
+            <a class="post-card card-link" href="./compose.html">
+              <div class="card-meta">
+                <span class="pill">Notebook</span>
+                <span>Draft open</span>
+              </div>
+              <h3>我想做一个给普通人记录思想轨迹的产品，先记下几个原则</h3>
+              <p>允许修改、允许撤回、允许版本更新，让“思想的过程”本身可以被看到。</p>
+              <div class="card-foot">
+                <span>@rao</span>
+                <span>继续写到第 4 版</span>
+              </div>
+              <span class="card-link-hint">继续写这条想法</span>
+            </a>
+
+            <a class="post-card tone-dark card-link" href="./post.html">
+              <div class="card-meta">
+                <span class="pill">Debate</span>
+                <span>Editors' pick</span>
+              </div>
+              <h3>平台应该优先推“最有共鸣”的内容，还是“最不一样”的内容？</h3>
+              <p>如果首页只放最安全的观点，社区会越来越大，但也会越来越平。</p>
+              <div class="card-foot">
+                <span>@public-square</span>
+                <span>专题辩论</span>
+              </div>
+              <span class="card-link-hint">进入辩论</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block page-preview" id="pages">
+        <div class="container">
+          <div class="section-heading split">
+            <div>
+              <p class="section-label">Core Screens</p>
+              <h2>第一阶段必须做出来的三个页面</h2>
+            </div>
+            <p class="section-note">现在不只是小字可点，而是整张卡都能进入对应页面，入口会更直观。</p>
+          </div>
+
+          <div class="page-grid">
+            <a class="preview-card preview-article card-link" href="./post.html">
+              <p class="preview-label">文章详情页</p>
+              <h3>标题、作者、正文、标签、评论区和互动动作要一屏内讲清楚。</h3>
+              <p>
+                重点不是炫技，而是阅读节奏。读者要能快速理解这篇内容是什么、为什么值得读、以及怎么继续参与讨论。
+              </p>
+              <div class="inline-tags">
+                <span># 思辨</span>
+                <span># 产品</span>
+                <span># 社区</span>
+              </div>
+              <span class="text-link dark-link">打开详情页</span>
+            </a>
+
+            <a class="preview-card preview-profile card-link" href="./profile.html">
+              <p class="preview-label">个人主页</p>
+              <h3>展示用户写过什么、关心什么，以及他的表达风格。</h3>
+              <p>
+                除了头像和简介，还应该看到内容轨迹: 长文、短念头、正在编辑的系列，以及被别人收藏最多的帖子。
+              </p>
+              <div class="profile-chip-row">
+                <span>32 篇公开内容</span>
+                <span>11 个主题标签</span>
+                <span>写作中 3 篇</span>
+              </div>
+              <span class="text-link dark-link">打开个人主页</span>
+            </a>
+
+            <a class="preview-card preview-compose card-link" href="./compose.html">
+              <p class="preview-label">发布页</p>
+              <h3>允许作者选择“长文”“短想法”“提问”三种发帖模式。</h3>
+              <p>
+                这会比一个万能输入框更清晰，也能让数据库和后续推荐逻辑在早期保持简单。
+              </p>
+              <div class="compose-modes">
+                <span>Essay</span>
+                <span>Thought</span>
+                <span>Question</span>
+              </div>
+              <span class="text-link dark-link">打开发布页</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block community-block" id="community">
+        <div class="container community-grid">
+          <article class="community-card">
+            <p class="section-label">Community Mechanics</p>
+            <h2>开放，不等于失控。</h2>
+            <p class="community-copy">
+              真正决定社区质量的不是首页有多漂亮，而是你有没有给“好内容更容易留下来、坏内容更难扩散”这件事设计机制。
+            </p>
+            <ul class="plain-list">
+              <li>新用户内容先降权展示，降低广告和垃圾信息冲击。</li>
+              <li>每篇内容都有举报入口，最少先支持垃圾广告、辱骂、人身攻击三类。</li>
+              <li>标签页要有编辑与清理能力，避免主题被同义词切碎。</li>
+            </ul>
+          </article>
+
+          <article class="community-card warm-card">
+            <p class="section-label">Discovery</p>
+            <h2>不要只做时间线，也要做“兴趣入口”。</h2>
+            <div class="tag-cloud">
+              <span># 人工智能</span>
+              <span># 哲学</span>
+              <span># 情绪观察</span>
+              <span># 设计批评</span>
+              <span># 城市生活</span>
+              <span># 个人成长</span>
+              <span># 社会趋势</span>
+            </div>
+            <p class="community-copy">
+              标签、系列和作者页会决定用户是“刷一下就走”，还是愿意围绕某个主题持续留下来。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block launch-block" id="launch">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-label">Build Path</p>
+            <h2>从静态原型到真实上线</h2>
+          </div>
+
+          <div class="roadmap-grid">
+            <article class="roadmap-card">
+              <p class="roadmap-step">Phase 1</p>
+              <h3>静态原型</h3>
+              <p>先用 HTML/CSS 做出首页、详情页、个人主页的视觉和信息结构，不接数据库。</p>
+            </article>
+            <article class="roadmap-card">
+              <p class="roadmap-step">Phase 2</p>
+              <h3>接入 Supabase</h3>
+              <p>先做注册登录、发帖、读取帖子、评论和点赞，能用比完整更重要。</p>
+            </article>
+            <article class="roadmap-card">
+              <p class="roadmap-step">Phase 3</p>
+              <h3>社区打磨</h3>
+              <p>再补关注、通知、编辑器、审核和搜索，逐步把“产品”做成“社区”。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>Open Thought Prototype</p>
+        <p>Dynamic landing concept for an open idea publishing platform</p>
+      </div>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

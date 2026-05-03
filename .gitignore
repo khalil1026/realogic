@@ -1,0 +1,5 @@
+.DS_Store
+.tools/
+cloudflared
+cloudflared-*.tgz
+OpenThoughtPrototype.zip

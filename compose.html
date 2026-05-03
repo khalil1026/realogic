@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Open Thought Compose</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="utility-bar">
+      <div class="container utility-inner">
+        <p class="utility-copy">Compose Preview / Structured Posting / Lower Friction</p>
+        <nav class="utility-links" aria-label="页面导航">
+          <a href="./index.html">首页</a>
+          <a href="./post.html">详情页</a>
+          <a href="./profile.html">个人主页</a>
+        </nav>
+      </div>
+    </header>
+
+    <nav class="section-nav">
+      <div class="container section-nav-inner">
+        <a href="./index.html">返回广场</a>
+        <a href="#editor">编辑区</a>
+        <a href="#guide">发布规则</a>
+      </div>
+    </nav>
+
+    <main class="page-shell">
+      <div class="container">
+        <header class="page-header">
+          <p class="section-label">Compose Page Prototype</p>
+          <h1>把“我有点想法”变成一次足够轻的发布动作。</h1>
+          <p class="page-intro">
+            发布页不应该只是一块空白编辑器。它要告诉用户现在是在发长文、短想法还是提问，并且帮他降低开始书写的心理负担。
+          </p>
+        </header>
+
+        <div class="compose-layout">
+          <section class="editor-panel" id="editor">
+            <div class="mode-switch">
+              <span class="mode-pill active">Essay</span>
+              <span class="mode-pill">Thought</span>
+              <span class="mode-pill">Question</span>
+            </div>
+
+            <div class="field-block">
+              <p class="field-label">标题</p>
+              <div class="fake-input">
+                <p>为什么“太成熟的内容标准”会阻止普通人公开表达？</p>
+              </div>
+            </div>
+
+            <div class="field-block">
+              <p class="field-label">内容摘要</p>
+              <div class="fake-input">
+                <p>先用 1 到 2 句话说明你正在讨论什么，方便首页和详情页快速建立阅读预期。</p>
+              </div>
+            </div>
+
+            <div class="field-block">
+              <p class="field-label">正文草稿</p>
+              <div class="fake-textarea">
+                <p>
+                  我越来越觉得，很多平台最大的问题不是功能少，而是默认用户必须像一个已经训练过的表达者。于是，普通人即使有感觉，也会因为“不够好”而沉默。
+                </p>
+                <p>
+                  如果这个平台要成立，它必须允许那些还没有完全整理好的想法先出现，再被别人推动着变清楚。
+                </p>
+              </div>
+            </div>
+
+            <div class="field-block">
+              <p class="field-label">标签建议</p>
+              <div class="inline-tags">
+                <span># 社区</span>
+                <span># 写作</span>
+                <span># 产品思考</span>
+              </div>
+            </div>
+
+            <div class="action-row">
+              <div class="button-row">
+                <a href="#" class="ghost-btn">保存草稿</a>
+                <a href="#" class="ghost-btn">预览</a>
+              </div>
+              <a href="./post.html" class="primary-btn">发布内容</a>
+            </div>
+          </section>
+
+          <aside class="guide-panel" id="guide">
+            <p class="section-label">Publishing Guide</p>
+            <h2>给作者一些方向，但不要给太重的压力。</h2>
+            <p>
+              这个页面真正的任务不是“提供最多按钮”，而是帮助用户跨过第一道门槛: 开始写、愿意发、知道发出去后会发生什么。
+            </p>
+
+            <ul class="guide-list">
+              <li>长文适合结构完整的观点表达。</li>
+              <li>短想法适合正在形成中的判断或观察。</li>
+              <li>提问适合邀请别人共同补全思路。</li>
+              <li>发帖前先补一个摘要，首页阅读体验会好很多。</li>
+              <li>敏感、攻击性或广告内容需要被拦下。</li>
+            </ul>
+
+            <section class="sidebar-panel">
+              <p class="section-label">Launch Reminder</p>
+              <p>
+                真正的 MVP 不需要复杂富文本。一个好用的标题、摘要、正文和标签输入，就足够支撑第一批用户开始表达。
+              </p>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

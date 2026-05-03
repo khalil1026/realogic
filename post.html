@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Open Thought Article</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="utility-bar">
+      <div class="container utility-inner">
+        <p class="utility-copy">Article Preview / Reading Experience / Discussion</p>
+        <nav class="utility-links" aria-label="页面导航">
+          <a href="./index.html">首页</a>
+          <a href="./profile.html">作者页</a>
+          <a href="./compose.html">发布页</a>
+        </nav>
+      </div>
+    </header>
+
+    <nav class="section-nav">
+      <div class="container section-nav-inner">
+        <a href="./index.html">返回广场</a>
+        <a href="#article">正文</a>
+        <a href="#comments">评论区</a>
+      </div>
+    </nav>
+
+    <main class="page-shell">
+      <div class="container">
+        <header class="page-header">
+          <p class="section-label">Detail Page Prototype</p>
+          <h1>为什么“半成品想法”比完美文章更能形成真正的讨论？</h1>
+          <p class="page-intro">
+            这是一张静态详情页原型，重点展示阅读节奏、互动动作和评论区应该如何被组织，而不是做出复杂功能。
+          </p>
+        </header>
+
+        <div class="article-layout">
+          <article class="article-main" id="article">
+            <div class="article-meta">
+              <span>@linyao</span>
+              <span>2026-05-02</span>
+              <span>12 分钟阅读</span>
+              <span>428 赞同</span>
+            </div>
+
+            <div class="inline-tags">
+              <span># 思辨</span>
+              <span># 产品</span>
+              <span># 社区</span>
+            </div>
+
+            <div class="article-body">
+              <p>
+                很多平台只奖励已经成形的表达。问题是，大部分真正重要的想法在刚出现时都还很粗糙，它们也许只有一个判断、一个不舒服的感觉，或者一个尚未证明的连接。
+              </p>
+              <p>
+                如果平台只接受“像答案一样”的内容，那么用户会越来越谨慎，只发布确定、完整、经过包装的话。久而久之，讨论会变得更安全，却也更无聊。
+              </p>
+              <blockquote>
+                一个健康的思想社区，不只是存放结论，也要允许人公开展示推理的过程。
+              </blockquote>
+              <p>
+                这也是为什么这个产品不应该只做成长文工具。它要允许用户用不同粒度表达自己: 一篇完整文章、一段突然冒出的想法、一个等待别人补全的问题，甚至一次情绪准确的吐槽。
+              </p>
+              <p>
+                真正重要的设计问题因此变成: 平台如何在降低发帖门槛的同时，不让低质量内容迅速淹没高质量讨论？答案不会来自一个按钮，而会来自一整套机制: 标签、排序、举报、用户信誉和内容流入口。
+              </p>
+            </div>
+
+            <div class="action-row">
+              <div class="button-row">
+                <a href="#" class="ghost-btn">点赞</a>
+                <a href="#" class="ghost-btn">收藏</a>
+                <a href="#" class="ghost-btn">分享</a>
+              </div>
+              <a href="./compose.html" class="primary-btn">写回应</a>
+            </div>
+
+            <section class="comment-list" id="comments">
+              <div class="comment-card">
+                <div class="article-meta">
+                  <span>@mei</span>
+                  <span>2 小时前</span>
+                </div>
+                <p>
+                  这篇文章让我意识到，很多时候“发不出来”不是因为没想法，而是因为平台默认你必须像老师一样说话。
+                </p>
+              </div>
+
+              <div class="comment-card reply">
+                <div class="article-meta">
+                  <span>@linyao</span>
+                  <span>1 小时前</span>
+                </div>
+                <p>对，我其实想解决的就是这种表达羞耻。让人先说，再慢慢变好。</p>
+              </div>
+
+              <div class="comment-card">
+                <div class="article-meta">
+                  <span>@zhou</span>
+                  <span>35 分钟前</span>
+                </div>
+                <p>
+                  我觉得关键是排序机制。如果时间线只看热度，半成品内容还是会被早期高声量用户占满。
+                </p>
+              </div>
+            </section>
+          </article>
+
+          <aside class="sidebar-stack">
+            <section class="sidebar-panel">
+              <p class="section-label">About Author</p>
+              <h3>linyao</h3>
+              <p>关注社区、写作工具和数字公共空间，正在持续记录“公开表达门槛”这个主题。</p>
+              <div class="profile-chip-row">
+                <span>32 篇内容</span>
+                <span>1.4k 关注者</span>
+              </div>
+              <a href="./profile.html" class="text-link dark-link">查看个人主页</a>
+            </section>
+
+            <section class="sidebar-panel">
+              <p class="section-label">Reading Notes</p>
+              <ul class="plain-list">
+                <li>标题下方一定要有作者、时间、阅读时长。</li>
+                <li>互动动作不要压过正文本身。</li>
+                <li>评论区首屏必须可见，才能强化“可讨论”的感受。</li>
+              </ul>
+            </section>
+
+            <section class="sidebar-panel">
+              <p class="section-label">Related</p>
+              <h3>平台应该优先推“最有共鸣”的内容，还是“最不一样”的内容？</h3>
+              <p>一篇可以在首页继续向下延展的关联讨论帖。</p>
+              <a href="./index.html#feed" class="text-link dark-link">回到内容流</a>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
