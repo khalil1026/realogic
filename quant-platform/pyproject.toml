@@ -1,0 +1,27 @@
+[project]
+name = "quant-platform"
+version = "0.1.0"
+description = "US equities and options quant trading MVP with backtesting, paper trading, and risk controls."
+requires-python = ">=3.9"
+readme = "README.md"
+dependencies = []
+
+[project.optional-dependencies]
+api = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+quant-platform = "quant_platform.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

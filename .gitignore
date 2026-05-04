@@ -3,3 +3,8 @@
 cloudflared
 cloudflared-*.tgz
 OpenThoughtPrototype.zip
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+*.pyc

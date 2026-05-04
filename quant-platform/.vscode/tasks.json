@@ -1,0 +1,35 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Quant: Run AAPL backtest",
+      "type": "shell",
+      "command": "PYTHONPATH=src python3 -m quant_platform.cli sample-backtest",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Quant: Run option spread",
+      "type": "shell",
+      "command": "PYTHONPATH=src python3 -m quant_platform.cli option-spread",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Quant: Run tests",
+      "type": "shell",
+      "command": "PYTHONPATH=src python3 -m unittest discover -s tests",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}
