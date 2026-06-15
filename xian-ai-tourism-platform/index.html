@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="西安市 AI 多语种无障碍智慧文旅服务平台 H5 试点原型"
+    />
+    <title>西安 AI 智慧文旅服务平台</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-lockup" aria-label="西安 AI 智慧文旅服务平台">
+          <span class="brand-mark" aria-hidden="true">XA</span>
+          <div>
+            <strong>西安 AI 智慧文旅</strong>
+            <span>多语种无障碍试点平台</span>
+          </div>
+        </div>
+        <nav class="primary-nav" aria-label="主导航">
+          <button class="nav-button is-active" data-view="tourist" type="button">
+            游客端
+          </button>
+          <button class="nav-button" data-view="planner" type="button">
+            行程
+          </button>
+          <button class="nav-button" data-view="access" type="button">
+            无障碍
+          </button>
+          <button class="nav-button" data-view="translate" type="button">
+            翻译
+          </button>
+          <button class="nav-button" data-view="admin" type="button">
+            后台
+          </button>
+          <button class="nav-button" data-view="ops" type="button">
+            看板
+          </button>
+        </nav>
+        <div class="topbar-actions">
+          <button class="icon-button" id="languageToggle" type="button" aria-label="切换中英文">
+            中/EN
+          </button>
+          <button class="icon-button" id="accessPanelToggle" type="button" aria-label="打开无障碍设置">
+            A11y
+          </button>
+        </div>
+      </header>
+
+      <aside class="access-drawer" id="accessDrawer" aria-label="无障碍设置">
+        <div class="drawer-head">
+          <strong>无障碍设置</strong>
+          <button class="icon-button" id="closeAccessDrawer" type="button" aria-label="关闭无障碍设置">
+            ×
+          </button>
+        </div>
+        <label class="switch-row">
+          <span>大字模式</span>
+          <input id="largeTextToggle" type="checkbox" />
+        </label>
+        <label class="switch-row">
+          <span>高对比度</span>
+          <input id="contrastToggle" type="checkbox" />
+        </label>
+        <label class="switch-row">
+          <span>减少动态效果</span>
+          <input id="motionToggle" type="checkbox" />
+        </label>
+        <label class="switch-row">
+          <span>TTS 朗读按钮</span>
+          <input id="ttsToggle" type="checkbox" checked />
+        </label>
+        <div class="voice-speed">
+          <span>语速</span>
+          <div class="segmented" role="group" aria-label="语速">
+            <button class="segment is-active" data-speed="0.8" type="button">慢</button>
+            <button class="segment" data-speed="1" type="button">常</button>
+            <button class="segment" data-speed="1.2" type="button">快</button>
+          </div>
+        </div>
+      </aside>
+
+      <main id="main" class="main-grid">
+        <section class="hero-band" aria-label="平台概览">
+          <img src="./assets/xian-city-hero.png" alt="西安城墙与大雁塔夜色" />
+          <div class="hero-overlay">
+            <p class="eyebrow">市级试点 H5 原型</p>
+            <h1>可信文旅数据 + AI 交互 + 无障碍服务</h1>
+            <div class="hero-metrics" aria-label="试点指标">
+              <span><strong>3</strong> 试点片区</span>
+              <span><strong>86</strong> 核心点位</span>
+              <span><strong>99.5%</strong> 可用性目标</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="view is-active" id="view-tourist" aria-labelledby="touristTitle">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">微信小程序 / H5</p>
+              <h2 id="touristTitle">游客 AI 助手</h2>
+            </div>
+            <div class="status-pill">
+              <span class="pulse" aria-hidden="true"></span>
+              匿名会话
+            </div>
+          </div>
+
+          <div class="tourist-layout">
+            <div class="assistant-panel">
+              <div class="profile-strip" role="group" aria-label="游客画像">
+                <button class="profile-chip is-active" data-profile="first" type="button">首次来西安</button>
+                <button class="profile-chip" data-profile="intl" type="button">境外游客</button>
+                <button class="profile-chip" data-profile="elderly" type="button">老年游客</button>
+                <button class="profile-chip" data-profile="wheelchair" type="button">轮椅出行</button>
+              </div>
+
+              <div class="chat-log" id="chatLog" aria-live="polite"></div>
+
+              <div class="prompt-chips" aria-label="常用问题">
+                <button type="button" data-prompt="轮椅用户可以从永宁门上西安城墙吗？">轮椅上城墙</button>
+                <button type="button" data-prompt="兵马俑明天几点开门，怎么买票？">兵马俑开放时间</button>
+                <button type="button" data-prompt="我住钟楼，两天，老人，步行少一点。">低步行两日游</button>
+                <button type="button" data-prompt="Can I visit the City Wall with a wheelchair tomorrow?">English question</button>
+              </div>
+
+              <form class="ask-form" id="askForm">
+                <label class="visually-hidden" for="askInput">输入文旅问题</label>
+                <input
+                  id="askInput"
+                  name="message"
+                  autocomplete="off"
+                  placeholder="问开放时间、路线、无障碍设施、文化讲解..."
+                />
+                <button class="tool-button" id="voiceInputButton" type="button" aria-label="语音输入">
+                  语音
+                </button>
+                <button class="primary-button" type="submit">发送</button>
+              </form>
+            </div>
+
+            <div class="side-stack">
+              <article class="info-card">
+                <div class="card-title-row">
+                  <h3>事实来源</h3>
+                  <span class="tag tag-green">A/B/C 分级</span>
+                </div>
+                <ul class="source-list" id="sourceList"></ul>
+              </article>
+
+              <article class="info-card">
+                <div class="card-title-row">
+                  <h3>当前片区</h3>
+                  <select id="areaSelect" aria-label="选择试点片区"></select>
+                </div>
+                <div class="area-summary" id="areaSummary"></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-planner" aria-labelledby="plannerTitle">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">约束优化行程</p>
+              <h2 id="plannerTitle">个性化行程规划</h2>
+            </div>
+            <button class="primary-button" id="saveTripButton" type="button">保存行程</button>
+          </div>
+
+          <div class="planner-grid">
+            <form class="planner-form" id="plannerForm">
+              <label>
+                <span>天数</span>
+                <input name="days" type="number" min="1" max="3" value="2" />
+              </label>
+              <label>
+                <span>住宿区域</span>
+                <select name="hotel">
+                  <option value="钟楼">钟楼</option>
+                  <option value="曲江">曲江</option>
+                  <option value="临潼">临潼</option>
+                </select>
+              </label>
+              <label>
+                <span>每日步行上限 <b id="walkLimitValue">5</b> km</span>
+                <input name="walkLimit" id="walkLimit" type="range" min="2" max="12" step="1" value="5" />
+              </label>
+              <fieldset>
+                <legend>兴趣</legend>
+                <label><input type="checkbox" name="interests" value="history" checked /> 历史</label>
+                <label><input type="checkbox" name="interests" value="night" checked /> 夜景</label>
+                <label><input type="checkbox" name="interests" value="family" /> 亲子</label>
+                <label><input type="checkbox" name="interests" value="food" /> 美食</label>
+              </fieldset>
+              <label>
+                <span>行动能力</span>
+                <select name="mobility">
+                  <option value="standard">标准</option>
+                  <option value="elderly" selected>老年友好</option>
+                  <option value="wheelchair">轮椅可达</option>
+                </select>
+              </label>
+              <label>
+                <span>预算 / 人 / 日</span>
+                <input name="budget" type="number" min="100" step="50" value="500" />
+              </label>
+              <div class="planner-actions">
+                <button class="primary-button" type="submit">生成路线</button>
+                <button class="secondary-button" id="lowWalkButton" type="button">减少步行</button>
+                <button class="secondary-button" id="nightButton" type="button">加入夜景</button>
+              </div>
+            </form>
+
+            <div class="trip-output" id="tripOutput" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-access" aria-labelledby="accessTitle">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">现场核验数据</p>
+              <h2 id="accessTitle">无障碍设施与建议路线</h2>
+            </div>
+            <div class="segmented" role="group" aria-label="设施筛选">
+              <button class="segment is-active" data-facility="all" type="button">全部</button>
+              <button class="segment" data-facility="restroom" type="button">卫生间</button>
+              <button class="segment" data-facility="ramp" type="button">坡道</button>
+              <button class="segment" data-facility="elevator" type="button">电梯</button>
+            </div>
+          </div>
+
+          <div class="map-layout">
+            <div class="schematic-map" id="schematicMap" aria-label="试点片区无障碍点位示意图"></div>
+            <div class="facility-list" id="facilityList"></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-translate" aria-labelledby="translateTitle">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">OCR / 翻译 / 语音</p>
+              <h2 id="translateTitle">拍照翻译与讲解</h2>
+            </div>
+            <button class="secondary-button" id="readStoryButton" type="button">朗读讲解</button>
+          </div>
+
+          <div class="translate-grid">
+            <div class="upload-panel">
+              <label class="upload-drop" for="ocrFile">
+                <span>上传菜单、标识或说明牌</span>
+                <small>JPG / PNG，原型使用本地模拟识别</small>
+              </label>
+              <input id="ocrFile" type="file" accept="image/*" />
+              <div class="sample-actions">
+                <button class="secondary-button" data-ocr-sample="menu" type="button">英文菜单样例</button>
+                <button class="secondary-button" data-ocr-sample="sign" type="button">景区标识样例</button>
+              </div>
+              <div class="story-card" id="storyCard"></div>
+            </div>
+            <div class="ocr-result" id="ocrResult"></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-admin" aria-labelledby="adminTitle">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">管理运营后台</p>
+              <h2 id="adminTitle">内容、审核、模型与权限</h2>
+            </div>
+            <button class="primary-button" id="publishBatchButton" type="button">批量发布</button>
+          </div>
+
+          <div class="admin-grid">
+            <article class="admin-panel">
+              <div class="card-title-row">
+                <h3>点位管理</h3>
+                <span class="tag">版本 V1.3</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>点位</th>
+                      <th>分类</th>
+                      <th>来源</th>
+                      <th>状态</th>
+                    </tr>
+                  </thead>
+                  <tbody id="poiTable"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="admin-panel">
+              <div class="card-title-row">
+                <h3>纠错工单</h3>
+                <span class="tag tag-red" id="ticketCount">0 待处理</span>
+              </div>
+              <div class="ticket-list" id="ticketList"></div>
+            </article>
+
+            <article class="admin-panel">
+              <div class="card-title-row">
+                <h3>模型网关</h3>
+                <span class="tag tag-green">健康</span>
+              </div>
+              <div class="model-routes" id="modelRoutes"></div>
+            </article>
+
+            <article class="admin-panel">
+              <div class="card-title-row">
+                <h3>操作审计</h3>
+                <span class="tag">最小权限</span>
+              </div>
+              <ul class="audit-list" id="auditList"></ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-ops" aria-labelledby="opsTitle">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">匿名化数据看板</p>
+              <h2 id="opsTitle">试点运营与验收指标</h2>
+            </div>
+            <button class="secondary-button" id="simulateTrafficButton" type="button">模拟今日流量</button>
+          </div>
+
+          <div class="ops-grid">
+            <div class="metric-card">
+              <span>今日访问</span>
+              <strong id="metricUsers">3,482</strong>
+              <small>匿名与授权用户合计</small>
+            </div>
+            <div class="metric-card">
+              <span>AI 问答</span>
+              <strong id="metricQa">8,916</strong>
+              <small>P95 3.8 秒</small>
+            </div>
+            <div class="metric-card">
+              <span>满意度</span>
+              <strong id="metricSat">88%</strong>
+              <small>点赞、问卷与任务完成</small>
+            </div>
+            <div class="metric-card">
+              <span>证据支持率</span>
+              <strong id="metricEvidence">98.4%</strong>
+              <small>抽检样本 600 条</small>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="chart-panel">
+              <h3>热点问题</h3>
+              <div class="bar-chart" id="hotQuestionChart"></div>
+            </article>
+            <article class="chart-panel">
+              <h3>语言分布</h3>
+              <div class="donut-wrap">
+                <div class="donut" aria-hidden="true"></div>
+                <ul id="languageList"></ul>
+              </div>
+            </article>
+            <article class="chart-panel">
+              <h3>验收状态</h3>
+              <div class="acceptance-list" id="acceptanceList"></div>
+            </article>
+            <article class="chart-panel">
+              <h3>技术架构</h3>
+              <div class="architecture-flow" aria-label="系统架构">
+                <span>H5 / 小程序</span>
+                <span>业务 API</span>
+                <span>AI 编排</span>
+                <span>PostGIS + pgvector</span>
+                <span>模型 / 地图 / OCR</span>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
